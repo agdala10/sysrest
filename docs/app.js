@@ -15,7 +15,7 @@
     if (!canvas || reduced) return;
     const ctx = canvas.getContext('2d');
     let w, h, dpr, pts, raf;
-    const COLORS = ['#3b6ef5', '#8b5cf6', '#06b6d4', '#9fb6e8'];
+    const COLORS = ['#1e3a8a', '#1d4ed8', '#0e7490', '#64748b', '#94a3b8'];
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = canvas.width = innerWidth * dpr;
@@ -47,7 +47,7 @@
           const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
           const d = dx * dx + dy * dy, max = (140 * dpr) * (140 * dpr);
           if (d < max) {
-            ctx.strokeStyle = 'rgba(59,110,245,' + (0.10 * (1 - d / max)) + ')';
+            ctx.strokeStyle = 'rgba(29,78,216,' + (0.10 * (1 - d / max)) + ')';
             ctx.lineWidth = dpr * .6;
             ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
           }

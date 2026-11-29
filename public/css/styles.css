@@ -4,27 +4,28 @@
    ========================================================================== */
 
 :root {
-  --brand: #2f6fed;
-  --brand-dark: #1f52bd;
-  --brand-soft: #eaf1ff;
-  --brand-2: #16a085;
-  --brand-2-soft: #e6f7f3;
-  --warn: #f39c12;
-  --danger: #e74c3c;
-  --danger-soft: #fdecea;
-  --ok: #27ae60;
-  --ok-soft: #e9f8ef;
-  --info: #8e44ad;
+  /* Paleta profesional · tonos claros (Navy + Teal) */
+  --brand: #1e3a8a;
+  --brand-dark: #1d4ed8;
+  --brand-soft: #e8eef9;
+  --brand-2: #0e7490;
+  --brand-2-soft: #e0f2f7;
+  --warn: #b45309;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --ok: #047857;
+  --ok-soft: #d1fae5;
+  --info: #0e7490;
 
-  --bg: #f4f7fc;
+  --bg: #f7f8fa;
   --surface: #ffffff;
   --surface-2: #f8fafc;
-  --border: #e2e8f0;
+  --border: #e5e7eb;
   --border-strong: #cbd5e1;
 
-  --text: #16213a;
-  --text-2: #56617a;
-  --text-3: #8a94a8;
+  --text: #111827;
+  --text-2: #4b5563;
+  --text-3: #6b7280;
 
   --radius: 14px;
   --radius-sm: 10px;
