@@ -27,10 +27,10 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--bg); }
 body {
   margin: 0; font-family: var(--font); color: var(--ink);
-  background: var(--bg); line-height: 1.55; overflow-x: hidden;
+  background: transparent; line-height: 1.55; overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; display: block; }
@@ -54,7 +54,7 @@ code { background: var(--soft-primary); padding: .1em .4em; border-radius: 6px; 
 /* ---------- partículas ---------- */
 #particles {
   position: fixed; inset: 0; width: 100%; height: 100%;
-  z-index: -2; pointer-events: none; background: transparent;
+  z-index: -1; pointer-events: none; background: transparent;
 }
 .bg-orbs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .bg-orbs span {
@@ -134,19 +134,19 @@ code { background: var(--soft-primary); padding: .1em .4em; border-radius: 6px; 
 .hero {
   position: relative; min-height: 92vh; display: grid; place-items: center;
   padding: clamp(40px,8vw,90px) clamp(16px,4vw,32px); overflow: hidden; text-align: center;
-  color: #0f172a;
+  color: #0f172a; isolation: isolate;
 }
 .hero-video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  z-index: -3; opacity: .35; filter: saturate(1.05);
+  z-index: 0; opacity: .55; filter: saturate(1.05);
 }
 .hero-scrim {
-  position: absolute; inset: 0; z-index: -2;
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.55), rgba(246,248,252,.85)),
-    linear-gradient(180deg, rgba(246,248,252,.4), rgba(246,248,252,.95));
+    radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.30), rgba(246,248,252,.55)),
+    linear-gradient(180deg, rgba(246,248,252,.15), rgba(246,248,252,.62));
 }
-.hero-inner { max-width: 880px; }
+.hero-inner { max-width: 880px; position: relative; z-index: 2; }
 .hero-title { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.08; margin: .6em 0 .4em; font-weight: 900; letter-spacing: -.02em; }
 .hero-sub { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--muted); max-width: 640px; margin: 0 auto 1.6em; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-bottom: 1.4em; }
