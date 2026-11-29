@@ -24,7 +24,7 @@
   --shadow-lg: 0 20px 50px rgba(17, 24, 39, .12);
   --radius: 16px;
   --maxw: 1160px;
-  --font: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -75,8 +75,8 @@ code { background: var(--soft-primary); padding: .1em .4em; border-radius: 6px; 
   white-space: nowrap; will-change: transform;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; box-shadow: 0 10px 24px rgba(29,78,216,.32); }
-.btn-primary:hover { box-shadow: 0 16px 34px rgba(29,78,216,.42); }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: none; }
+.btn-primary:hover { background: var(--primary-2); box-shadow: none; }
 .btn-soft { background: var(--surface); border-color: var(--line); color: var(--ink); }
 .btn-soft:hover { background: var(--soft-primary); }
 .btn-ghost { background: transparent; border-color: var(--line); color: var(--muted); }
@@ -97,10 +97,7 @@ code { background: var(--soft-primary); padding: .1em .4em; border-radius: 6px; 
 }
 .pills, .hero-meta { display: flex; flex-wrap: wrap; gap: .5em; justify-content: center; }
 
-.grad-text {
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.grad-text { color: var(--primary); }
 
 /* ---------- header ---------- */
 .nav {
@@ -163,7 +160,7 @@ code { background: var(--soft-primary); padding: .1em .4em; border-radius: 6px; 
 .hero-video-inline {
   width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover;
   border-radius: var(--radius); border: 1px solid var(--line);
-  box-shadow: var(--shadow-lg); background: #000; display: block;
+  box-shadow: var(--shadow-lg); background: #000; color: #fff; display: block;
 }
 .hero-media-badge {
   position: absolute; top: 12px; left: 12px; z-index: 2;
@@ -193,7 +190,6 @@ code { background: var(--soft-primary); padding: .1em .4em; border-radius: 6px; 
 
 /* ---------- section heads ---------- */
 .sec-head { text-align: center; max-width: 720px; margin: 0 auto clamp(28px,5vw,52px); }
-.kicker { display: inline-block; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 800; color: var(--primary); margin-bottom: .6em; }
 .sec-head h2 { font-size: clamp(1.6rem,3.5vw,2.6rem); margin: .1em 0 .4em; font-weight: 800; letter-spacing: -.01em; }
 .sec-head p { color: var(--muted); margin: 0; }
 
@@ -207,7 +203,7 @@ code { background: var(--soft-primary); padding: .1em .4em; border-radius: 6px; 
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 22px; text-align: center; box-shadow: var(--shadow);
 }
-.stat .num { font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--primary-2)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.stat .num { font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 900; color: var(--primary); font-variant-numeric: tabular-nums; }
 .stat .lbl { color: var(--muted); font-weight: 600; font-size: .9rem; margin-top: .3em; }
 
 .quotes { margin-top: clamp(24px,4vw,40px); }
@@ -230,7 +226,6 @@ code { background: var(--soft-primary); padding: .1em .4em; border-radius: 6px; 
   padding: 26px; box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: #c7d3ee; }
-.card-ico { font-size: 1.8rem; width: 54px; height: 54px; display: grid; place-items: center; background: var(--soft-primary); border-radius: 14px; margin-bottom: 14px; }
 .card h3 { margin: .2em 0 .4em; font-size: 1.15rem; }
 .card p { margin: 0; color: var(--muted); }
 
@@ -306,7 +301,7 @@ code { background: var(--soft-primary); padding: .1em .4em; border-radius: 6px; 
 .footer-links a:hover { color: var(--primary); }
 .footer-power { text-align: right; }
 .power { font-weight: 700; margin: .6em 0 .3em; }
-.power b { background: linear-gradient(135deg, var(--primary), var(--primary-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.power b { color: var(--primary); }
 
 /* flying element */
 .fly-clone {

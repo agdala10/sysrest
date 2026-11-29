@@ -4,3 +4,4 @@ backups/
 uploads/
 *.log
 .DS_Store
+.impeccable/
