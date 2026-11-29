@@ -247,9 +247,9 @@
     onScroll();
   }
 
-  /* ---------- video demo fallback ---------- */
+  /* ---------- video demo (dentro del hero) ---------- */
   function heroVideo() {
-    const v = $('.hero-video');
+    const v = $('.hero-video-inline');
     if (!v) return;
     const p = v.play();
     if (p && p.catch) p.catch(() => {});

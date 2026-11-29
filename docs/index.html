@@ -40,38 +40,41 @@
   </header>
 
   <main>
-    <!-- ============ 1) HERO ============ -->
-    <section class="hero" id="hero">
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/caja/caja1.png">
-        <source src="images/videodemo.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-scrim" aria-hidden="true"></div>
-
-      <div class="hero-inner">
-        <span class="badge-pill">✨ Sistema de restaurante · HTML5 · Tiempo real</span>
-        <h1 class="hero-title" id="heroTitle">Tu restaurante, listo para vender sin caos.</h1>
-        <p class="hero-sub">
-          Caja/POS, pedidos para meseros y cocina en vivo en un solo sistema simple.
-          Más ventas, menos esperas y reportes claros todos los días.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary magnetic add-cart" href="#llamado-final" data-fly="🎁">
-            🚀 Quiero Sysrest
-          </a>
-          <button class="btn btn-soft magnetic add-cart" type="button" data-fly="☕" id="coffeeBtn">
-            ☕ Invítame a una taza de café
-          </button>
-          <a class="btn btn-ghost magnetic" href="mailto:agdala.sv@gmail.com">📧 agdala.sv@gmail.com</a>
+    <!-- ============ 1) HERO (full bleed) ============ -->
+    <section class="hero hero-fullbleed" id="hero">
+      <div class="hero-top">
+          <span class="badge-pill">✨ Sistema de restaurante · HTML5 · Tiempo real</span>
+          <h1 class="hero-title" id="heroTitle">Tu restaurante, listo para vender sin caos.</h1>
+          <p class="hero-sub">
+            Caja/POS, pedidos para meseros y cocina en vivo en un solo sistema simple.
+            Más ventas, menos esperas y reportes claros todos los días.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary magnetic add-cart" href="#llamado-final" data-fly="🎁">
+              🚀 Quiero Sysrest
+            </a>
+            <button class="btn btn-soft magnetic add-cart" type="button" data-fly="☕" id="coffeeBtn">
+              ☕ Invítame a una taza de café
+            </button>
+            <a class="btn btn-ghost magnetic" href="mailto:agdala.sv@gmail.com">📧 agdala.sv@gmail.com</a>
+          </div>
+          <p class="hero-meta">
+            <span class="pill">🧾 Caja</span>
+            <span class="pill">🧑‍🍳 Meseros</span>
+            <span class="pill">🔥 Cocina</span>
+            <span class="pill">📊 Reportes</span>
+            <span class="pill">💾 Backups</span>
+          </p>
         </div>
-        <p class="hero-meta">
-          <span class="pill">🧾 Caja</span>
-          <span class="pill">🧑‍🍳 Meseros</span>
-          <span class="pill">🔥 Cocina</span>
-          <span class="pill">📊 Reportes</span>
-          <span class="pill">💾 Backups</span>
-        </p>
-        <div class="scroll-hint" aria-hidden="true"><span></span> Desliza</div>
-      </div>
+
+        <div class="hero-media">
+          <video class="hero-video-inline" autoplay muted loop playsinline preload="auto" poster="images/caja/caja1.png" controls>
+            <source src="images/videodemo.mp4" type="video/mp4" />
+            Tu navegador no soporta video.
+          </video>
+          <div class="hero-media-badge">▶️ Demo en vivo</div>
+        </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span> Desliza</div>
     </section>
 
     <!-- ============ 2) PRUEBA SOCIAL ============ -->
