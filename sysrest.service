@@ -1,0 +1,17 @@
+[Unit]
+Description=Sysrest - Sistema de restaurante
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/master/system-repair/sysrest
+ExecStart=/usr/bin/node /home/master/system-repair/sysrest/server.js
+Environment=PORT=3000
+Environment=HOST=0.0.0.0
+Environment=SYSREST_SECRET=CAMBIA-ESTA-CLAVE-POR-UNA-SEGURA
+Restart=always
+RestartSec=3
+User=master
+
+[Install]
+WantedBy=multi-user.target

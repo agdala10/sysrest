@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sysrest · Cocina</title>
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div class="brand-text"><b>Sysrest</b><small>COCINA</small></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-title">Cocina</div>
+      <a href="#" class="active"><span class="ico">🔥</span> Pedidos</a>
+      <a href="/caja" target="_blank"><span class="ico">🧾</span> Ir a caja</a>
+    </nav>
+    <div class="sidebar-foot">
+      Agdala Ezequiel Hernandes<br>agdala.sv@gmail.com
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="row mb-2">
+        <span class="badge-pill gray" id="kdsClock"></span>
+        <div class="spacer"></div>
+        <label class="switch"><input type="checkbox" id="soundToggle" checked><span class="track"></span> 🔔 Sonido de alerta</label>
+        <button class="btn btn-ghost btn-sm" id="btnRefresh">🔄 Actualizar</button>
+      </div>
+      <div class="kds-grid">
+        <div class="kds-col new">
+          <h3>🕒 Nuevas <span class="count" id="cntNew">0</span></h3>
+          <div id="colNew"></div>
+        </div>
+        <div class="kds-col prep">
+          <h3>🔥 Preparando <span class="count" id="cntPrep">0</span></h3>
+          <div id="colPrep"></div>
+        </div>
+        <div class="kds-col ready">
+          <h3>✅ Listas <span class="count" id="cntReady">0</span></h3>
+          <div id="colReady"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script src="/js/cocina.js"></script>
+</body>
+</html>

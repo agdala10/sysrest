@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sysrest · Caja</title>
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body>
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div class="brand-text"><b>Sysrest</b><small>POWER BY 2026</small></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-title">Operación</div>
+      <a href="#" data-view="pos" class="active"><span class="ico">🧾</span> Punto de venta</a>
+      <a href="#" data-view="orders"><span class="ico">📋</span> Órdenes <span class="badge" id="openBadge" style="display:none">0</span></a>
+      <a href="#" data-view="menu"><span class="ico">🍽️</span> Menú</a>
+      <div class="nav-title">Administración</div>
+      <a href="#" data-view="reports"><span class="ico">📊</span> Reportes</a>
+      <a href="#" data-view="settings"><span class="ico">⚙️</span> Ajustes</a>
+      <div class="nav-title">Accesos</div>
+      <a href="/mesero" target="_blank"><span class="ico">🧑‍🍳</span> Vista mesero</a>
+      <a href="/cocina" target="_blank"><span class="ico">🔥</span> Vista cocina</a>
+    </nav>
+    <div class="sidebar-foot">
+      Agdala Ezequiel Hernandes<br>agdala.sv@gmail.com
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <div class="content">
+      <!-- ---------- VISTA POS ---------- -->
+      <section id="view-pos">
+        <div class="menu-layout">
+          <div>
+            <div class="row mb-2">
+              <div class="field" style="min-width:180px">
+                <label>Mesa / Pedido</label>
+                <select class="input" id="posTable"></select>
+              </div>
+              <div class="field" style="min-width:150px">
+                <label>Tipo</label>
+                <select class="input" id="posType">
+                  <option value="mesa">Mesa</option>
+                  <option value="para llevar">Para llevar</option>
+                  <option value="delivery">Delivery</option>
+                </select>
+              </div>
+              <div class="field" style="min-width:150px">
+                <label>Mesero (opcional)</label>
+                <select class="input" id="posWaiter"></select>
+              </div>
+              <div style="flex:1"></div>
+              <div class="field" style="text-align:right">
+                <label>Buscar plato</label>
+                <input class="input" id="posSearch" placeholder="🔎 Buscar..." style="min-width:200px">
+              </div>
+            </div>
+            <div class="cat-tabs" id="posCats"></div>
+            <div class="item-grid" id="posItems"></div>
+          </div>
+
+          <!-- Ticket -->
+          <div class="card cart-panel">
+            <div class="cart-head">
+              <h3>🧾 Ticket actual</h3>
+              <button class="btn btn-ghost btn-sm" id="btnClearCart" title="Vaciar ticket">🗑️</button>
+            </div>
+            <div class="cart-list" id="posCart">
+              <div class="empty"><div class="e-ico">🛒</div>Agregue platos al ticket</div>
+            </div>
+            <div class="cart-foot">
+              <div class="tot-line"><span>Subtotal</span><span id="posSubtotal">$0.00</span></div>
+              <div class="tot-line"><span>IVA (<span id="posTaxPct">0</span>%)</span><span id="posTax">$0.00</span></div>
+              <div class="tot-line"><span>Propina (<span id="posTipPct">0</span>%)</span><span id="posTip">$0.00</span></div>
+              <div class="tot-line grand"><span>TOTAL</span><span id="posTotal">$0.00</span></div>
+              <div class="row mt-2">
+                <button class="btn btn-primary btn-lg flex-1" id="btnSendKitchen">🔥 Enviar a cocina</button>
+              </div>
+              <button class="btn btn-success btn-lg btn-block mt-1" id="btnPay">💳 Cobrar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- VISTA ÓRDENES ---------- -->
+      <section id="view-orders" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <h3>📋 Órdenes</h3>
+            <div class="spacer"></div>
+            <div class="tabs" id="orderFilter">
+              <button class="tab active" data-status="open">Abiertas</button>
+              <button class="tab" data-status="paid">Pagadas</button>
+              <button class="tab" data-status="cancelled">Anuladas</button>
+              <button class="tab" data-status="all">Todas</button>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btnRefreshOrders">🔄 Actualizar</button>
+          </div>
+          <div class="table-wrap"><table class="tbl" id="ordersTable">
+            <thead><tr><th>Código</th><th>Fecha</th><th>Mesa</th><th>Mesero</th><th>Estado</th><th>Cliente</th><th class="num">Total</th><th class="num">Acciones</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- ---------- VISTA MENÚ ---------- -->
+      <section id="view-menu" class="hidden">
+        <div class="row mb-2">
+          <div class="tabs" id="menuTabs">
+            <button class="tab active" data-mtab="items">🍽️ Platos</button>
+            <button class="tab" data-mtab="categories">📂 Categorías</button>
+            <button class="tab" data-mtab="options">⚙️ Opciones</button>
+            <button class="tab" data-mtab="tables">🪑 Mesas</button>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" id="btnNewItem">➕ Nuevo plato</button>
+          <button class="btn btn-soft hidden" id="btnNewCategory">➕ Nueva categoría</button>
+          <button class="btn btn-soft hidden" id="btnNewGroup">➕ Nuevo grupo</button>
+          <button class="btn btn-soft hidden" id="btnNewTable">➕ Nueva mesa</button>
+        </div>
+
+        <div id="menuPanel-items">
+          <div class="card">
+            <div class="table-wrap"><table class="tbl" id="menuTable">
+              <thead><tr><th>Imagen</th><th>Plato</th><th>Categoría</th><th class="num">Precio</th><th>Opciones</th><th>Estado</th><th class="num">Acciones</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <div id="menuPanel-categories" class="hidden">
+          <div class="card"><div class="table-wrap"><table class="tbl" id="catTable">
+            <thead><tr><th>#</th><th>Categoría</th><th>Estado</th><th class="num">Acciones</th></tr></thead><tbody></tbody>
+          </table></div></div>
+        </div>
+
+        <div id="menuPanel-options" class="hidden">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-head"><h3>⚙️ Grupos de opciones</h3></div>
+              <div class="card-body"><div id="groupsList" class="stack"></div></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>🔗 Asignar grupos a platos</h3></div>
+              <div class="card-body">
+                <div class="field mb-2"><label>Plato</label><select class="input" id="assignItem"></select></div>
+                <div class="field"><label>Grupos disponibles</label><div id="assignGroups" class="stack"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="menuPanel-tables" class="hidden">
+          <div class="card"><div class="table-wrap"><table class="tbl" id="tableTable">
+            <thead><tr><th>#</th><th>Mesa</th><th>Estado</th><th class="num">Acciones</th></tr></thead><tbody></tbody>
+          </table></div></div>
+        </div>
+      </section>
+
+      <!-- ---------- VISTA REPORTES ---------- -->
+      <section id="view-reports" class="hidden">
+        <div class="row mb-2">
+          <div class="tabs" id="reportTabs">
+            <button class="tab active" data-period="daily">📅 Diario</button>
+            <button class="tab" data-period="weekly">📆 Semanal</button>
+            <button class="tab" data-period="biweekly">🗓️ Quincenal</button>
+            <button class="tab" data-period="monthly">📆 Mensual</button>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn btn-ghost btn-sm" id="btnPrevPeriod">◀ Anterior</button>
+          <button class="btn btn-ghost btn-sm" id="btnNextPeriod">Siguiente ▶</button>
+          <button class="btn btn-soft btn-sm" id="btnExportCsv">⬇️ Exportar CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ Imprimir</button>
+        </div>
+        <div id="reportBody" class="stack"></div>
+      </section>
+
+      <!-- ---------- VISTA AJUSTES ---------- -->
+      <section id="view-settings" class="hidden">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head"><h3>🏪 Datos del restaurante</h3></div>
+            <div class="card-body stack">
+              <div class="field"><label>Nombre del restaurante</label><input class="input" id="setName"></div>
+              <div class="grid grid-2">
+                <div class="field"><label>Teléfono</label><input class="input" id="setPhone"></div>
+                <div class="field"><label>Dirección</label><input class="input" id="setAddress"></div>
+              </div>
+              <div class="grid grid-3">
+                <div class="field"><label>IVA (%)</label><input class="input" id="setTax" type="number" step="0.01" min="0"></div>
+                <div class="field"><label>Propina (%)</label><input class="input" id="setTip" type="number" step="0.01" min="0"></div>
+                <div class="field"><label>Moneda</label><input class="input" id="setCurrency" maxlength="4"></div>
+              </div>
+              <div class="field"><label>Pie de recibo</label><input class="input" id="setFooter"></div>
+              <div class="grid grid-2">
+                <div class="field"><label>Tamaño de recibo</label>
+                  <select class="input" id="setReceiptSize"><option value="80mm">80 mm (térmica)</option><option value="58mm">58 mm</option></select>
+                </div>
+                <div class="field"><label>Código QR en recibo</label>
+                  <label class="switch mt-1"><input type="checkbox" id="setQr"><span class="track"></span> Activar QR</label>
+                </div>
+              </div>
+              <button class="btn btn-primary" id="btnSaveSettings">💾 Guardar ajustes</button>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-head"><h3>👨‍🍳 Meseros y usuarios</h3><div class="spacer"></div>
+                <button class="btn btn-primary btn-sm" id="btnNewUser">➕ Nuevo mesero</button></div>
+              <div class="table-wrap"><table class="tbl" id="usersTable">
+                <thead><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Estado</th><th class="num">Acciones</th></tr></thead><tbody></tbody>
+              </table></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>📧 Envío de recibos por correo</h3></div>
+              <div class="card-body stack">
+                <div class="grid grid-2">
+                  <div class="field"><label>Servidor SMTP</label><input class="input" id="smtpHost" placeholder="smtp.gmail.com"></div>
+                  <div class="field"><label>Puerto</label><input class="input" id="smtpPort" type="number" value="587"></div>
+                </div>
+                <div class="grid grid-2">
+                  <div class="field"><label>Usuario / Correo</label><input class="input" id="smtpUser"></div>
+                  <div class="field"><label>Contraseña</label><input class="input" id="smtpPass" type="password" placeholder="••••••••"></div>
+                </div>
+                <div class="field"><label>Correo remitente</label><input class="input" id="smtpFrom"></div>
+                <button class="btn btn-soft" id="btnSaveSmtp">💾 Guardar correo</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>💾 Respaldo y restauración</h3></div>
+              <div class="card-body stack">
+                <div class="row">
+                  <button class="btn btn-success" id="btnBackup">💾 Crear respaldo ahora</button>
+                  <span class="hint">Genera una copia completa de la base de datos</span>
+                </div>
+                <div class="table-wrap"><table class="tbl" id="backupsTable">
+                  <thead><tr><th>Archivo</th><th>Fecha</th><th class="num">Tamaño</th><th class="num">Acciones</th></tr></thead><tbody></tbody>
+                </table></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODALES ================= -->
+<div class="modal-back" id="modalItem">
+  <div class="modal">
+    <div class="modal-head"><h3 id="itemModalTitle">Nuevo plato</h3><button class="x-btn" onclick="Sys.closeModal('modalItem')">×</button></div>
+    <div class="modal-body stack">
+      <div class="field"><label>Nombre del plato *</label><input class="input" id="itName"></div>
+      <div class="field"><label>Descripción</label><textarea class="input" id="itDesc"></textarea></div>
+      <div class="grid grid-2">
+        <div class="field"><label>Precio *</label><input class="input" id="itPrice" type="number" step="0.01" min="0"></div>
+        <div class="field"><label>Categoría</label><select class="input" id="itCat"></select></div>
+      </div>
+      <div class="field"><label>Imagen (opcional)</label>
+        <div class="drag-area" id="itDrop">📷 Haga clic o arrastre una imagen aquí</div>
+        <input type="file" id="itFile" accept="image/*" class="hidden">
+        <img class="img-preview hidden mt-1" id="itPreview">
+        <input type="hidden" id="itImage">
+      </div>
+      <label class="switch"><input type="checkbox" id="itActive" checked><span class="track"></span> Plato activo (visible para meseros)</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="Sys.closeModal('modalItem')">Cancelar</button>
+      <button class="btn btn-primary" id="btnSaveItem">💾 Guardar plato</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="modalOptions">
+  <div class="modal wide">
+    <div class="modal-head"><h3 id="optModalTitle">Opciones del plato</h3><button class="x-btn" onclick="Sys.closeModal('modalOptions')">×</button></div>
+    <div class="modal-body" id="optGroupsBox"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="Sys.closeModal('modalOptions')">Cerrar</button>
+      <button class="btn btn-primary" id="btnConfirmOptions">✓ Agregar al ticket</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="modalPay">
+  <div class="modal narrow">
+    <div class="modal-head"><h3>💳 Cobrar</h3><button class="x-btn" onclick="Sys.closeModal('modalPay')">×</button></div>
+    <div class="modal-body stack">
+      <div class="alert info" id="payTotalBox"></div>
+      <div class="field"><label>Método de pago</label>
+        <select class="input" id="payMethod">
+          <option value="cash">💵 Efectivo</option>
+          <option value="card">💳 Tarjeta (débito/crédito)</option>
+          <option value="transfer">🏦 Transferencia</option>
+        </select>
+      </div>
+      <div class="field hidden" id="payCashBox">
+        <label>Monto recibido</label>
+        <input class="input" id="payAmount" type="number" step="0.01" min="0" placeholder="0.00">
+        <div class="row">
+          <button class="btn btn-ghost btn-sm" onclick="quickCash(5)">+5</button>
+          <button class="btn btn-ghost btn-sm" onclick="quickCash(10)">+10</button>
+          <button class="btn btn-ghost btn-sm" onclick="quickCash(20)">+20</button>
+          <button class="btn btn-ghost btn-sm" onclick="quickCash(50)">+50</button>
+          <button class="btn btn-ghost btn-sm" onclick="quickCash(100)">+100</button>
+          <button class="btn btn-soft btn-sm" onclick="payExact()">Exacto</button>
+        </div>
+      </div>
+      <div class="field hidden" id="payRefBox"><label>Referencia / autorización (opcional)</label><input class="input" id="payRef" placeholder="****1234 / ref de transacción"></div>
+      <div class="alert success hidden" id="payChangeBox"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="Sys.closeModal('modalPay')">Cancelar</button>
+      <button class="btn btn-success" id="btnConfirmPay">✅ Confirmar cobro</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="modalReceipt">
+  <div class="modal narrow">
+    <div class="modal-head"><h3>🧾 Recibo</h3><button class="x-btn" onclick="Sys.closeModal('modalReceipt')">×</button></div>
+    <div class="modal-body stack">
+      <div id="receiptPreview" style="background:#f8fafc;border-radius:12px;padding:10px;max-height:46vh;overflow:auto"></div>
+      <div class="field"><label>Enviar recibo por correo</label>
+        <div class="row">
+          <input class="input flex-1" id="receiptEmail" type="email" placeholder="cliente@correo.com">
+          <button class="btn btn-soft" id="btnSendReceipt">📧 Enviar</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="Sys.closeModal('modalReceipt')">Cerrar</button>
+      <button class="btn btn-primary" id="btnPrintReceipt">🖨️ Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="modalUser">
+  <div class="modal narrow">
+    <div class="modal-head"><h3 id="userModalTitle">Nuevo mesero</h3><button class="x-btn" onclick="Sys.closeModal('modalUser')">×</button></div>
+    <div class="modal-body stack">
+      <div class="field"><label>Nombre de usuario *</label><input class="input" id="usUsername" placeholder="ej: mario"></div>
+      <div class="field"><label>Nombre completo *</label><input class="input" id="usName" placeholder="Mario Pérez"></div>
+      <div class="field"><label>Contraseña *</label><input class="input" id="usPass" type="text" placeholder="mínimo 4 caracteres"></div>
+      <div class="field"><label>Rol</label><select class="input" id="usRole"><option value="waiter">Mesero</option><option value="admin">Administrador</option></select></div>
+      <div id="userErr" class="alert error hidden"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="Sys.closeModal('modalUser')">Cancelar</button>
+      <button class="btn btn-primary" id="btnSaveUser">💾 Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="modalSimple">
+  <div class="modal narrow">
+    <div class="modal-head"><h3 id="simpleTitle">Editar</h3><button class="x-btn" onclick="Sys.closeModal('modalSimple')">×</button></div>
+    <div class="modal-body stack" id="simpleBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="Sys.closeModal('modalSimple')">Cancelar</button>
+      <button class="btn btn-primary" id="btnSimpleSave">💾 Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div id="print-area" class="hidden"></div>
+
+<script src="/js/app.js"></script>
+<script src="/js/caja.js"></script>
+</body>
+</html>

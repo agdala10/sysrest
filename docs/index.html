@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sysrest · Sistema de restaurante · Caja, Meseros y Cocina</title>
+  <meta name="description" content="Sysrest: sistema profesional para restaurantes. Caja/POS, pedidos para meseros, pantalla de cocina en vivo, reportes, backups. Desarrollado por Agdala · 2026." />
+  <meta name="theme-color" content="#f6f8fc" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>" />
+</head>
+<body>
+  <!-- ============ Fondo de partículas (toda la web) ============ -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- ============ Header ============ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#hero">
+      <span class="brand-ico">🍽️</span> Sys<span class="grad-text">rest</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#prueba-social">Prueba social</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#galeria">Galería</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-soft magnetic" href="#llamado-final">Quiero Sysrest</a>
+      <!-- Carrito: destino del efecto "fly to cart" -->
+      <button class="cart" id="cartTarget" aria-label="Carrito de invitaciones">
+        <span class="cart-ico">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 1) HERO ============ -->
+    <section class="hero" id="hero">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/caja/caja1.png">
+        <source src="images/videodemo.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <span class="badge-pill">✨ Sistema de restaurante · HTML5 · Tiempo real</span>
+        <h1 class="hero-title" id="heroTitle">Tu restaurante, listo para vender sin caos.</h1>
+        <p class="hero-sub">
+          Caja/POS, pedidos para meseros y cocina en vivo en un solo sistema simple.
+          Más ventas, menos esperas y reportes claros todos los días.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary magnetic add-cart" href="#llamado-final" data-fly="🎁">
+            🚀 Quiero Sysrest
+          </a>
+          <button class="btn btn-soft magnetic add-cart" type="button" data-fly="☕" id="coffeeBtn">
+            ☕ Invítame a una taza de café
+          </button>
+          <a class="btn btn-ghost magnetic" href="mailto:agdala.sv@gmail.com">📧 agdala.sv@gmail.com</a>
+        </div>
+        <p class="hero-meta">
+          <span class="pill">🧾 Caja</span>
+          <span class="pill">🧑‍🍳 Meseros</span>
+          <span class="pill">🔥 Cocina</span>
+          <span class="pill">📊 Reportes</span>
+          <span class="pill">💾 Backups</span>
+        </p>
+        <div class="scroll-hint" aria-hidden="true"><span></span> Desliza</div>
+      </div>
+    </section>
+
+    <!-- ============ 2) PRUEBA SOCIAL ============ -->
+    <section class="section" id="prueba-social">
+      <div class="container">
+        <header class="sec-head reveal-up">
+          <span class="kicker">Prueba social</span>
+          <h2 class="split">Restaurantes que venden mejor con Sysrest</h2>
+          <p>Números reales del día a día en cocina y caja.</p>
+        </header>
+
+        <div class="stats grid-4 reveal-up">
+          <div class="stat"><div class="num odometer" data-num="2400" data-suffix="+">0</div><div class="lbl">Pedidos/día soportados</div></div>
+          <div class="stat"><div class="num odometer" data-num="99" data-suffix="%">0</div><div class="lbl">Pedidos sin perderse</div></div>
+          <div class="stat"><div class="num odometer" data-num="3" data-suffix="×">0</div><div class="lbl">Más rápido a cocina</div></div>
+          <div class="stat"><div class="num odometer" data-num="13" data-suffix="%">0</div><div class="lbl">IVA automático</div></div>
+        </div>
+
+        <div class="quotes grid-3 reveal-up">
+          <blockquote class="quote">
+            <p>“Antes perdíamos pedidos entre meseros y cocina. Ahora todo llega en vivo.”</p>
+            <footer><b>Marta R.</b><span>Dueña de pupusería</span></footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“La caja es sencilla: cobro, recibo con QR y cierre del día en segundos.”</p>
+            <footer><b>Carlos M.</b><span>Cajero</span></footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“Cocina ve las órdenes al instante y avisa cuando está lista. Cero malentendidos.”</p>
+            <footer><b>Lucía P.</b><span>Jefa de cocina</span></footer>
+          </blockquote>
+        </div>
+
+        <div class="trust reveal-up" aria-label="Tecnología">
+          <span>Node.js</span><span>SQLite</span><span>Tiempo real SSE</span><span>QR + email</span><span>Offline local</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3) BENEFICIOS ============ -->
+    <section class="section alt" id="beneficios">
+      <div class="container">
+        <header class="sec-head reveal-up">
+          <span class="kicker">Beneficios</span>
+          <h2 class="split">Todo lo que necesitas, sin complicaciones</h2>
+          <p>Interfaz muy simple para meseros y cocina; potencia total para la caja.</p>
+        </header>
+
+        <div class="cards grid-3">
+          <article class="card reveal-up hover-reveal">
+            <div class="card-ico">🧾</div>
+            <h3>Caja / POS completa</h3>
+            <p>Cobro en efectivo con cambio, tarjeta y transferencia. Recibo térmico con QR, impresión y envío por correo.</p>
+          </article>
+          <article class="card reveal-up hover-reveal">
+            <div class="card-ico">🧑‍🍳</div>
+            <h3>Meseros por celular</h3>
+            <p>Login, elección de mesa, opciones por plato (p. ej. pupusas) y cantidades. Envían a cocina con un toque.</p>
+          </article>
+          <article class="card reveal-up hover-reveal">
+            <div class="card-ico">🔥</div>
+            <h3>Cocina en vivo</h3>
+            <p>Pedidos aparecen al instante. Estados: nueva → preparando → lista. “Orden lista” notifica al mesero.</p>
+          </article>
+          <article class="card reveal-up hover-reveal">
+            <div class="card-ico">🍽️</div>
+            <h3>Menú profesional</h3>
+            <p>CRUD de platos, precios, categorías, imágenes, grupos de opciones y mesas. Fácil de editar.</p>
+          </article>
+          <article class="card reveal-up hover-reveal">
+            <div class="card-ico">📊</div>
+            <h3>Reportes</h3>
+            <p>Diario, semanal, quincenal y mensual: ventas, ticket promedio, métodos de pago, por mesero y platos top. CSV.</p>
+          </article>
+          <article class="card reveal-up hover-reveal">
+            <div class="card-ico">💾</div>
+            <h3>Ajustes + Backups</h3>
+            <p>Datos del restaurante, IVA %, propina %, moneda, QR, correo y usuarios. Backup y restore con respaldo automático.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4) CÓMO FUNCIONA ============ -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <header class="sec-head reveal-up">
+          <span class="kicker">Cómo funciona</span>
+          <h2 class="split">De la mesa a la caja en 4 pasos</h2>
+          <p>Un solo sistema conecta mesero, cocina y cajero en tiempo real.</p>
+        </header>
+
+        <ol class="steps reveal-up">
+          <li class="step"><span class="step-n">1</span><div><h3>Mesero toma el pedido</h3><p>Desde tablet/celular elige mesa, platos y opciones; lo envía a cocina con un toque.</p></div></li>
+          <li class="step"><span class="step-n">2</span><div><h3>Cocina lo recibe en vivo</h3><p>La pantalla KDS muestra la orden, la pasa a “preparando” y luego “lista”.</p></div></li>
+          <li class="step"><span class="step-n">3</span><div><h3>Mesero es notificado</h3><p>Al pulsar “Orden lista”, el mesero recibe aviso en pantalla, sonido y notificación.</p></div></li>
+          <li class="step"><span class="step-n">4</span><div><h3>Caja cobra y factura</h3><p>Efectivo con cambio, tarjeta o transferencia. Recibo QR + email. Reportes automáticos.</p></div></li>
+        </ol>
+
+        <!-- hover image reveal -->
+        <div class="reveal-split reveal-up">
+          <div class="hover-reveal big">
+            <img class="base" src="images/mesero/mesero-ordenar.png" alt="Mesero tomando pedido" loading="lazy" />
+            <img class="top" src="images/cocina/cocina-orden.png" alt="Cocina recibiendo orden" loading="lazy" />
+            <span class="reveal-tag">Desliza para ver cocina ➜</span>
+          </div>
+          <div class="reveal-copy">
+            <h3>Mesero → Cocina, sincronizado</h3>
+            <p>Lo que el mesero envía aparece al instante en la pantalla de cocina. Sin papeles, sin repetir, sin perder tiempo.</p>
+            <ul>
+              <li>✅ Tiempo real (SSE) con respaldo por sondeo</li>
+              <li>✅ Sin instalar nada en los celulares</li>
+              <li>✅ Funciona en la misma red Wi-Fi del restaurante</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5) GALERÍA + carrusel guiado por scroll ============ -->
+    <section class="section alt" id="galeria">
+      <div class="container">
+        <header class="sec-head reveal-up">
+          <span class="kicker">Galería</span>
+          <h2 class="split">Caja, Meseros y Cocina</h2>
+          <p>Carrusel guiado por scroll. Así se ve Sysrest en uso real.</p>
+        </header>
+      </div>
+
+      <div class="scroll-carousel" id="scrollCarousel" aria-label="Galería de pantallas">
+        <div class="carousel-sticky">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Caja -->
+            <figure class="shot"><img src="images/caja/caja1.png" alt="Caja / POS principal" loading="lazy"><figcaption>Caja · POS</figcaption></figure>
+            <figure class="shot"><img src="images/caja/caja-cobrar.png" alt="Cobro" loading="lazy"><figcaption>Caja · Cobrar</figcaption></figure>
+            <figure class="shot"><img src="images/caja/caja-recibo-impreso.png" alt="Recibo impreso con QR" loading="lazy"><figcaption>Caja · Recibo QR</figcaption></figure>
+            <figure class="shot"><img src="images/caja/caja-reportes.png" alt="Reportes" loading="lazy"><figcaption>Caja · Reportes</figcaption></figure>
+            <figure class="shot"><img src="images/caja/caja-editar-menu.png" alt="Editar menú" loading="lazy"><figcaption>Caja · Menú</figcaption></figure>
+            <!-- Mesero -->
+            <figure class="shot"><img src="images/mesero/mesero-mesas.png" alt="Mesero · mesas" loading="lazy"><figcaption>Mesero · Mesas</figcaption></figure>
+            <figure class="shot"><img src="images/mesero/mesero-ordenar.png" alt="Mesero · ordenar" loading="lazy"><figcaption>Mesero · Ordenar</figcaption></figure>
+            <figure class="shot"><img src="images/mesero/mesero-orden-lista.png" alt="Mesero · orden lista" loading="lazy"><figcaption>Mesero · Listo</figcaption></figure>
+            <!-- Cocina -->
+            <figure class="shot"><img src="images/cocina/cocina-orden.png" alt="Cocina · nueva" loading="lazy"><figcaption>Cocina · Nueva</figcaption></figure>
+            <figure class="shot"><img src="images/cocina/cocina-orden-preparada.png" alt="Cocina · preparando" loading="lazy"><figcaption>Cocina · Preparando</figcaption></figure>
+            <figure class="shot"><img src="images/cocina/cocina-orden-lista.png" alt="Cocina · lista" loading="lazy"><figcaption>Cocina · Lista</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="container carousel-hint reveal-up">↔ Sigue deslizando · el carrusel avanza con tu scroll</div>
+
+      <!-- galería clásica + hover image reveal -->
+      <div class="container">
+        <div class="gallery grid-3 reveal-up">
+          <div class="shot hover-reveal"><img src="images/caja/caja-ajustes.png" alt="Ajustes" loading="lazy"><figcaption>Caja · Ajustes</figcaption></div>
+          <div class="shot hover-reveal"><img src="images/caja/caja-recibo.png" alt="Recibo" loading="lazy"><figcaption>Caja · Recibo</figcaption></div>
+          <div class="shot hover-reveal"><img src="images/mesero/mesero-mesas.png" alt="Mesero" loading="lazy"><figcaption>Mesero · Mesas</figcaption></div>
+          <div class="shot hover-reveal"><img src="images/cocina/cocina-orden-lista.png" alt="Cocina lista" loading="lazy"><figcaption>Cocina · Lista</figcaption></div>
+          <div class="shot hover-reveal"><img src="images/caja/caja-cobrar.png" alt="Cobrar" loading="lazy"><figcaption>Caja · Cobrar</figcaption></div>
+          <div class="shot hover-reveal"><img src="images/caja/caja-reportes.png" alt="Reportes" loading="lazy"><figcaption>Caja · Reportes</figcaption></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6) PREGUNTAS FRECUENTES ============ -->
+    <section class="section" id="faq">
+      <div class="container narrow">
+        <header class="sec-head reveal-up">
+          <span class="kicker">FAQ</span>
+          <h2 class="split">Preguntas frecuentes</h2>
+        </header>
+
+        <div class="faq reveal-up" id="faqList">
+          <details class="faq-item" open>
+            <summary>¿Qué es Sysrest?</summary>
+            <p>Un sistema completo para restaurantes: caja/POS, pedidos web para meseros, pantalla de cocina en vivo, menú con imágenes, ajustes (IVA/propina), reportes diario/semanal/quincenal/mensual y backups.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Necesito internet para usarlo?</summary>
+            <p>No. Corre en una PC local (Node.js + SQLite). Meseros y cocina se conectan por la misma red Wi-Fi. El correo de recibos es opcional (SMTP).</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo se cobra? ¿Recibo con QR?</summary>
+            <p>Efectivo con cálculo de cambio, tarjeta y transferencia. Genera recibo térmico con datos del restaurante, IVA, propina, <b>QR</b> y envío por correo. También propina editable.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Meseros y cocina necesitan cuenta?</summary>
+            <p>Meseros: login obligatorio (usuario + contraseña creados en Ajustes). Cocina opera en la pantalla de cocina. Roles: admin y mesero.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo funcionan las opciones de platos (pupusas)?</summary>
+            <p>Creas grupos de opciones con precio extra (ej. rellenos: queso con loroco, frijol con queso, revueltas...). El mesero elige al pedir.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué reportes incluye?</summary>
+            <p>Diario, semanal, quincenal y mensual: total vendido, número de órdenes, ticket promedio, métodos de pago, ventas por mesero y platos top. Exporta CSV.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo se respalda?</summary>
+            <p>Backup/restore en Ajustes. Antes de restaurar crea un respaldo automático. También puedes copiar <code>data/sysrest.db</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué impresoras soporta?</summary>
+            <p>Imprime desde el navegador a cualquier impresora. Recibo en 80 mm o 58 mm (térmicas). Ajusta el ancho en Ajustes.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo invitas a un café / contacto?</summary>
+            <p>Escríbeme a <a href="mailto:agdala.sv@gmail.com">agdala.sv@gmail.com</a>. Puedes invitarme a una taza de café. ☕</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7) LLAMADO FINAL ============ -->
+    <section class="section final" id="llamado-final">
+      <div class="container reveal-up">
+        <h2 class="split">¿Listo para vender sin caos?</h2>
+        <p>Prueba Sysrest hoy. Simple para meseros y cocina, potente para caja.</p>
+        <div class="hero-cta center">
+          <button class="btn btn-primary magnetic add-cart" type="button" data-fly="☕">
+            ☕ Invítame a una taza de café
+          </button>
+          <a class="btn btn-soft magnetic" href="mailto:agdala.sv@gmail.com">📧 agdala.sv@gmail.com</a>
+        </div>
+        <p class="muted small">Sysrest · power by agdala 2026</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand"><span class="brand-ico">🍽️</span> Sys<span class="grad-text">rest</span></div>
+        <p class="muted small">Sistema de restaurante · Caja, Meseros, Cocina.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Inicio</a>
+        <a href="#galeria">Galería</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:agdala.sv@gmail.com">agdala.sv@gmail.com</a>
+      </div>
+      <div class="footer-power">
+        <button class="btn btn-soft magnetic add-cart" type="button" data-fly="☕">☕ Invítame a una taza de café</button>
+        <p class="power">power by <b>agdala</b> 2026</p>
+        <p class="muted small">Desarrollado por <b>Agdala</b> · 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- partículas + efectos -->
+  <script src="app.js"></script>
+</body>
+</html>
