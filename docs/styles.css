@@ -221,17 +221,11 @@ code { background: var(--soft-primary); padding: .1em .4em; border-radius: 6px; 
 .trust span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .45em 1em; font-weight: 700; color: var(--muted); font-size: .88rem; }
 
 /* ---------- cards ---------- */
-/* cards -> tiles edge-to-edge estilo Apple (hairline, sin sombra) */
-.cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.cards.grid-3 { grid-template-columns: repeat(3,1fr); gap: 0; }
-@media (max-width: 900px) { .cards, .cards.grid-3 { grid-template-columns: repeat(2,1fr); } }
-@media (max-width: 600px) { .cards, .cards.grid-3 { grid-template-columns: 1fr; } }
 .card {
-  background: var(--surface); border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  border-radius: 0; padding: clamp(24px,3vw,34px); box-shadow: none;
-  transition: background .25s ease;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px; box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.card:hover { background: var(--soft-primary); transform: none; box-shadow: none; }
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: #c7d3ee; }
 .card h3 { margin: .2em 0 .4em; font-size: 1.15rem; }
 .card p { margin: 0; color: var(--muted); }
 
@@ -322,13 +316,3 @@ code { background: var(--soft-primary); padding: .1em .4em; border-radius: 6px; 
   #particles { display: none; }
   .bg-orbs span { animation: none; }
 }
-
-/* ---------- icon system (SVG, single stroke) ---------- */
-.icon { width:1.15em; height:1.15em; vertical-align:-.18em; display:inline-block; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.75; }
-.btn .icon { width:1.2em; height:1.2em; }
-.pill .icon { width:1em; height:1em; margin-right:.15em; }
-.cart-ico .icon { width:1.3em; height:1.3em; vertical-align:middle; }
-.cart-ico { display:inline-flex; align-items:center; }
-li .icon { width:1.05em; height:1.05em; color:var(--accent); margin-right:.15em; }
-.hero-media-badge .icon { width:1em; height:1em; vertical-align:-.12em; }
-.reveal-copy ul li { display:flex; align-items:center; gap:.15em; }
